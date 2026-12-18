@@ -2,13 +2,13 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHT40 / 温湿度モニター</title>
+<title>Grove / 温湿度モニター</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#172d32;background:#f2f5f2;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#153c38;color:#f4fff8;padding:28px max(24px,calc((100vw - 1120px)/2)) 30px}header .top{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.7}h1{font-size:27px;font-weight:600;margin:12px 0 8px;letter-spacing:.02em}header p{font-size:13px;margin:0;color:#bfd4cd}.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff35;border-radius:24px;padding:10px 14px;font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#e5c87a}.badge.live .dot{background:#94edb3;box-shadow:0 0 0 4px #94edb318}main{max-width:1168px;margin:auto;padding:26px 24px 40px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.toolbar p{font-size:13px;color:#536961;margin:0}button{font:inherit;font-size:13px;cursor:pointer;padding:11px 16px;border-radius:8px;border:1px solid #bacdc1;background:white;color:#214d40;font-weight:600}button:hover{background:#e7efe8}button:disabled{opacity:.4;cursor:default}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:24px;box-shadow:0 3px 12px #18392c04}.label{font-size:13px;font-weight:600;color:#576d64;display:flex;gap:8px;align-items:center}.swatch{width:9px;height:9px;border-radius:3px;background:#c16a40}.humidity .swatch{background:#29839b}.value{font-size:62px;line-height:1.25;letter-spacing:-.04em;font-weight:600;margin:13px 0 7px;font-variant-numeric:tabular-nums}.value small{font-size:20px;letter-spacing:0;font-weight:400;color:#687f75;margin-left:8px}.description{font-size:12px;color:#728178}.chartcard{margin-top:20px}.charttop{display:flex;justify-content:space-between;align-items:center;gap:12px}.charttop h2{font-size:15px;font-weight:600;margin:0}.charttop span{font-size:11px;color:#728178}.charts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.charttitle{display:flex;justify-content:space-between;color:#66796f;font-size:12px;margin-bottom:8px}.stats{font-variant-numeric:tabular-nums}.chartbox{position:relative;min-height:205px}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:inherit;font-size:10px;fill:#7c8d82}.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#74867c}.hidden{display:none!important}.connection{margin-top:20px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;padding:20px 24px}.meta-label{font-size:10px;letter-spacing:.07em;color:#77867c;margin-bottom:7px}.meta-value{font-size:12px;overflow-wrap:anywhere;color:#395447}.message{font-size:13px;margin:20px 0 0;padding:12px 14px;background:#e3eee3;border-radius:8px;color:#36523d;line-height:1.7}.message.warn{background:#fff0d5;color:#805c1c}footer{font-size:11px;color:#6d7e73;line-height:1.9;margin-top:20px}details{margin-top:14px;font-size:12px;color:#5d7266}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ec;padding:12px;border-radius:6px;font-size:11px}.stale .value{opacity:.4}.stale .description{color:#996b24}.notice{font-size:11px;color:#89978b;margin-top:12px}@media(max-width:700px){header{padding:24px}header .top{align-items:flex-start}h1{font-size:23px}.badge{font-size:11px;padding:9px}.cards{gap:12px}.card{padding:18px}.value{font-size:42px}.value small{font-size:15px}.charts{grid-template-columns:1fr;gap:24px}.chartbox{min-height:0}.connection{grid-template-columns:1fr;gap:14px}.toolbar{align-items:flex-start}.toolbar p{max-width:62%;line-height:1.7}.charttop{align-items:flex-start;flex-direction:column}}
 @media(max-width:450px){.cards{grid-template-columns:1fr}.card{min-width:0}.value{font-size:48px}.toolbar p{max-width:60%}button{white-space:nowrap}.toolbar{gap:8px}.charttitle{font-size:10px;gap:8px}}
 .toolbar{flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:8px}#connect{background:#215346;color:white;border-color:#215346}.toolbar p{max-width:100%}@media(max-width:450px){.actions{width:100%}.actions button{flex:1;padding:10px 8px;font-size:12px}}
 </style>
-<header><div class="top"><div><div class="eyebrow">XIAO ESP32-C6 / GROVE LAB</div><h1>温度と湿度を、見える形に。</h1><p>SHT40 USB モニター · HTML版</p></div><div class="badge" id="badge"><i class="dot"></i><span id="status">接続確認中</span></div></div></header>
+<header><div class="top"><div><div class="eyebrow">XIAO ESP32-C6 / GROVE LAB</div><h1>温度と湿度を、見える形に。</h1><p>温湿度 USB モニター · <span id="sensorName">機種未確認</span></p></div><div class="badge" id="badge"><i class="dot"></i><span id="status">接続確認中</span></div></div></header>
 <main>
 <div class="toolbar"><p>USB接続で計測 · 約1秒ごとに更新 · インターネット不要</p><div class="actions"><button id="connect">USBに接続</button><button id="disconnect" disabled>切断</button><button id="csv" disabled>CSVを保存 ↓</button></div></div>
 <section class="cards" aria-label="最新の測定値" id="readings">
@@ -22,7 +22,7 @@
 <section class="card connection" aria-label="受信情報"><div><div class="meta-label">USB PORT / 115200 bps</div><div class="meta-value" id="port">—</div></div><div><div class="meta-label">最終受信 / 日本時間</div><div class="meta-value" id="last">—</div></div><div><div class="meta-label">保持データ / 最大3600件</div><div class="meta-value" id="count">0件</div></div></section>
 <p class="message" id="message" role="status" aria-live="polite">Chrome／Edgeで「USBに接続」を押してXIAOを選んでください。</p>
 <details><summary>受信ログを確認</summary><pre id="log">まだデータはありません</pre><p>センサーエラーの受信回数：<span id="errors">0</span></p></details>
-<footer>データはこのページを開いている間だけブラウザに保持します（直近3600件・約1時間）。<br>再読み込み・終了前にCSVを保存してください。USBはこのMacに接続し、Arduinoのシリアルモニターは閉じてください。<br>ページ内のコードは測定値を外部へ送信しません。HTTPSのGitHub Pages、またはlocalhostで使用できます。</footer>
+<footer>データはこのページを開いている間だけブラウザに保持します（直近3600件・約1時間）。<br>再読み込み・終了前にCSVを保存してください。USBはこのMacに接続し、Arduinoのシリアルモニターは閉じてください。<br>グラフは表示中の機種ごとに分け、CSVには機種名も含めます。機種名はXIAOの送信情報に基づきます。<br>旧スケッチなど機種情報が届かない場合は「機種未確認」と表示します。<br>ページ内のコードは測定値を外部へ送信しません。HTTPSのGitHub Pages、またはlocalhostで使用できます。</footer>
 </main>
 <script>
 'use strict';
@@ -81,6 +81,8 @@ function render(data){
  if(data.latest){
   $('temp').textContent=data.latest.temperature.toFixed(2);$('humi').textContent=data.latest.humidity.toFixed(2);
   $('last').textContent=clock(data.latest.time);
+ }else{
+  $('temp').textContent='—';$('humi').textContent='—';$('last').textContent='—';
  }
  document.querySelectorAll('.current-note').forEach(el=>el.textContent=live?'最新の測定値':data.latest?'最後に受信した値（更新停止）':'データを待っています');
  chart('tempChart',data.samples,'temperature','#c16a40',data.now);
@@ -91,26 +93,34 @@ const records=[];
 let serialPort=null, reader=null, readTask=null, stopping=false;
 let state='disconnected', message='「USBに接続」を押してXIAOを選んでください。';
 let errorCount=0, lastLine='', portLabel='未選択', openedAt=0;
+let sensorName=''; // 機種情報のない旧スケッチからは型番を推測しない。
 const measurement=/^(\d+) ms \| Temperature: (-?\d+(?:\.\d+)?) C \| Humidity: (-?\d+(?:\.\d+)?) %RH$/;
 
 function acceptLine(line){
  lastLine=line.slice(0,256);
+ const identity=/^SENSOR: (SHT31|SHT40)$/.exec(line);
+ if(identity){
+  if(sensorName!==identity[1]){state='waiting';message='測定対象を確認しました。温湿度を待っています';}
+  sensorName=identity[1];return;
+ }
  if(line.startsWith('ERROR')){errorCount++;state='sensor_error';message=line.slice(0,256);return;}
  const match=measurement.exec(line);
  if(!match)return;
  const temperature=Number(match[2]), humidity=Number(match[3]);
  if(!Number.isFinite(temperature)||!Number.isFinite(humidity)||temperature< -40||temperature>125||humidity<0||humidity>100)return;
- records.push({time:Date.now()/1000,uptime_ms:Number(match[1]),temperature,humidity});
+ records.push({time:Date.now()/1000,uptime_ms:Number(match[1]),temperature,humidity,sensor:sensorName||'unknown'});
  if(records.length>3600)records.shift();
  state='live';message='センサーから受信中';
 }
 function refresh(){
- const now=Date.now()/1000, latest=records.length?records[records.length-1]:null;
+ $('sensorName').textContent=sensorName||'機種未確認';
+ const activeRecords=records.filter(s=>s.sensor===(sensorName||'unknown'));
+ const now=Date.now()/1000, latest=activeRecords.length?activeRecords[activeRecords.length-1]:null;
  let displayState=state, displayMessage=message;
  if(state==='live' && latest && now-latest.time>5){displayState='stale';displayMessage='5秒以上データが届いていません。USB接続とセンサーを確認してください。';}
- if(state==='waiting' && Date.now()-openedAt>6000)displayMessage='測定データ待ちです。XIAOに03_SHT40を書き込んであるか確認してください。';
+ if(state==='waiting' && Date.now()-openedAt>6000)displayMessage='測定データ待ちです。XIAOに温湿度測定スケッチを書き込んであるか確認してください。';
  render({status:displayState,message:displayMessage,port:portLabel,count:records.length,
-   latest,samples:records.filter(s=>s.time>=now-300),errors:errorCount,last_line:lastLine,now});
+   latest,samples:activeRecords.filter(s=>s.time>=now-300),errors:errorCount,last_line:lastLine,now});
 }
 async function readSerial(port){
  const decoder=new TextDecoder();let buffer='';
@@ -145,7 +155,7 @@ $('connect').addEventListener('click',async()=>{
   // 接続先は必ずユーザーが選ぶ。デバイスへの書き込みは行わない。
   selected=await navigator.serial.requestPort();
   await selected.open({baudRate:115200});
-  serialPort=selected;stopping=false;openedAt=Date.now();
+  serialPort=selected;stopping=false;openedAt=Date.now();sensorName='';
   const info=selected.getInfo();
   const hex=n=>n.toString(16).toUpperCase().padStart(4,'0');
   portLabel=info.usbVendorId!==undefined?`USB VID ${hex(info.usbVendorId)} / PID ${hex(info.usbProductId||0)}`:'選択したシリアルポート';
@@ -167,11 +177,11 @@ function jstTimestamp(seconds){
  return date.toISOString().replace('Z','+09:00');
 }
 $('csv').addEventListener('click',()=>{
- const lines=['received_at_JST,device_uptime_ms,temperature_C,relative_humidity_percent'];
- for(const s of records)lines.push([jstTimestamp(s.time),s.uptime_ms,s.temperature,s.humidity].join(','));
+ const lines=['sensor,received_at_JST,device_uptime_ms,temperature_C,relative_humidity_percent'];
+ for(const s of records)lines.push([s.sensor,jstTimestamp(s.time),s.uptime_ms,s.temperature,s.humidity].join(','));
  const blob=new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
  const url=URL.createObjectURL(blob), link=document.createElement('a');
- link.href=url;link.download='sht40_'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';
+ link.href=url;link.download='grove_temperature_humidity_'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 if(!('serial' in navigator)||!window.isSecureContext){
